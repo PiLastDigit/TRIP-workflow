@@ -119,6 +119,7 @@ old_path() { case "$1" in
   i="$I/$f";    [ -f "$i" ] || i="$I/$(old_path "$f")"
   b="$BASE/$f"; [ -f "$b" ] || b="$BASE/$(old_path "$f")"; [ -f "$b" ] || b=/dev/null
   if [ -f "$i" ]; then
+    cp -p "$i" "$MERGED/$f"   # keeps the installed file's mode (script exec bits); the redirect only rewrites content
     git merge-file -p -L installed -L base -L staged "$i" "$b" "$S/$f" > "$MERGED/$f" || echo "CONFLICT $f"
   else
     cp "$S/$f" "$MERGED/$f"
