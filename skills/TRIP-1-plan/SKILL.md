@@ -3,7 +3,7 @@ name: TRIP-1-plan
 description: Plan a new feature following project standards
 argument-hint: "describe the feature you want to build (add --review to approve the plan before implementation starts)"
 metadata:
-  trip-version: "2.9.0"
+  trip-version: "2.9.1"
 ---
 
 # Planning Mode

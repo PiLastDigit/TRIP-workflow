@@ -1,6 +1,6 @@
 ![TRIP Workflow Banner](assets/trip-workflow-banner2.png)
 
-![Version](https://img.shields.io/badge/version-2.9.0-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/PiLastDigit/TRIP-workflow/blob/master/LICENSE) ![Works with](https://img.shields.io/badge/Works_with-grey) [![Claude Code](https://img.shields.io/badge/Claude_Code-E5582B)](https://docs.anthropic.com/en/docs/claude-code) [![Codex CLI](https://img.shields.io/badge/Codex_CLI-10A37F)](https://developers.openai.com/codex/cli/) [![OpenCode](https://img.shields.io/badge/OpenCode-1a3a5c)](https://github.com/sst/opencode) [![Mistral Vibe](https://img.shields.io/badge/Mistral_Vibe-F7D046)](https://github.com/mistralai/mistral-vibe)
+![Version](https://img.shields.io/badge/version-2.9.1-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/PiLastDigit/TRIP-workflow/blob/master/LICENSE) ![Works with](https://img.shields.io/badge/Works_with-grey) [![Claude Code](https://img.shields.io/badge/Claude_Code-E5582B)](https://docs.anthropic.com/en/docs/claude-code) [![Codex CLI](https://img.shields.io/badge/Codex_CLI-10A37F)](https://developers.openai.com/codex/cli/) [![OpenCode](https://img.shields.io/badge/OpenCode-1a3a5c)](https://github.com/sst/opencode) [![Mistral Vibe](https://img.shields.io/badge/Mistral_Vibe-F7D046)](https://github.com/mistralai/mistral-vibe)
 
 ## What is TRIP?
 
@@ -152,16 +152,16 @@ A default `/TRIP-1-plan` run implements on the same model that planned. To split
 
 ```mermaid
 flowchart TD
-    A["<b>/TRIP-1-plan</b> · Fable<br/>Discovery and plan draft"] --> B{"ChatGPT Astra<br/>plan review"}
+    A["<b>/TRIP-1-plan</b> · Fable<br/>Discovery and plan draft"] --> B{"ChatGPT 6.2 Astra<br/>plan review"}
     B -->|"REQUEST_CHANGES"| Bf["Fable fixes the plan"]
     Bf -->|"re-review"| B
     B -->|"APPROVED"| D["<b>/TRIP-2-implement</b> · Opus<br/>Branch + split<br/>to-dos into batches"]
     Bf ~~~ D
-    D --> E["ChatGPT Luna<br/>implements a batch"]
+    D --> E["ChatGPT 6.2 Sol<br/>implements a batch"]
     E --> F["Opus reviews the delta,<br/>fixes directly"]
     F -->|"next batch"| E
     F -->|"all batches done"| G["Opus final pass<br/>+ testing gate"]
-    G --> H{"ChatGPT Sol<br/>full code review"}
+    G --> H{"ChatGPT 6.2 Astra<br/>full code review"}
     H -->|"REQUEST_CHANGES"| Hf["Opus fixes + re-tests"]
     Hf -->|"re-review"| H
     H -->|"APPROVED"| K["<b>/TRIP-3-release</b><br/>Version bump · changelog<br/>docs/ARCHI update · docs sync<br/>commit · tag · ff-merge · push"]

@@ -4,7 +4,7 @@ description: Compact ARCHI.md when it exceeds recommended size - smart compressi
 disable-model-invocation: true
 argument-hint: "[--sync]"
 metadata:
-  trip-version: "2.9.0"
+  trip-version: "2.9.1"
 ---
 
 # ARCHI Compaction Mode

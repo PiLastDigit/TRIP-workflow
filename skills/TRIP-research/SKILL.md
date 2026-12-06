@@ -4,7 +4,7 @@ description: Exploratory research or spike - investigation without production co
 disable-model-invocation: true
 argument-hint: "what do you want to investigate?"
 metadata:
-  trip-version: "2.9.0"
+  trip-version: "2.9.1"
 ---
 
 # Research Mode
