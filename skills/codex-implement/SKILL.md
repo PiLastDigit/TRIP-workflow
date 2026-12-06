@@ -3,7 +3,7 @@ name: codex-implement
 description: Delegate implementation of a TRIP plan (or a scoped part of it) to Codex CLI
 argument-hint: "<plan-path> [instructions] | reset <plan-path> | show <plan-path>"
 metadata:
-  trip-version: "2.9.1"
+  trip-version: "2.9.2"
 ---
 
 # Codex Implement
