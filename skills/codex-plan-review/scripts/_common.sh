@@ -13,15 +13,16 @@ export STATE_DIR
 mkdir -p "$STATE_DIR"
 
 # Model/effort/tier per flow (single source of truth for all codex skills),
-# derived from STATE_DIR:
-#   codex-implement   -> GPT-6.2 Sol, xhigh, fast tier (benchmarked against 6.2
-#                        Astra, 6.1 Sol and 6 Luna: close second to Astra on
-#                        quality at a quarter of its cost, fastest run)
-#   codex-plan-review -> GPT-6.2 Astra, xhigh, standard routing (deepest model on
-#                        the cheapest artifact to fix)
-#   codex-code-review -> GPT-6.2 Astra, xhigh, standard routing (a different model
-#                        from the implementer, so it doesn't review its own code)
-#   anything else (codex-ask) -> GPT-6.2 Astra, xhigh, standard routing
+# derived from STATE_DIR. Every flow runs GPT-6.3 Astra at xhigh: it built the
+# best result in both benchmark runs against 6.2 Astra, 6.2 Sol, 6.1 Sol and
+# 6 Luna, and on a ChatGPT plan it draws about a third of 6.2 Astra's allowance
+# for the same tokens. Only the tier differs:
+#   codex-implement   -> fast tier (the step you wait on)
+#   codex-plan-review -> standard routing
+#   codex-code-review -> standard routing (same model as the implementer in a
+#                        fresh session; Opus reviews every batch delta and makes
+#                        the final pass, so a different model still checks it)
+#   anything else (codex-ask) -> standard routing
 # Adjust these defaults to your preferred models. CODEX_MODEL / CODEX_EFFORT /
 # CODEX_TIER act as per-run overrides (e.g. CODEX_EFFORT=max to escalate a
 # hard batch). Models that don't support a tier silently ignore it
@@ -30,22 +31,22 @@ mkdir -p "$STATE_DIR"
 # implement model.
 case "${STATE_DIR%/}" in
     */codex-implement/state | codex-implement/state)
-        CODEX_MODEL="${CODEX_MODEL:-gpt-6.2-sol}"
+        CODEX_MODEL="${CODEX_MODEL:-gpt-6.3-astra}"
         CODEX_EFFORT="${CODEX_EFFORT:-xhigh}"
         CODEX_TIER="${CODEX_TIER:-fast}"
         ;;
     */codex-plan-review/state | codex-plan-review/state)
-        CODEX_MODEL="${CODEX_MODEL:-gpt-6.2-astra}"
+        CODEX_MODEL="${CODEX_MODEL:-gpt-6.3-astra}"
         CODEX_EFFORT="${CODEX_EFFORT:-xhigh}"
         CODEX_TIER="${CODEX_TIER:-default}"
         ;;
     */codex-code-review/state | codex-code-review/state)
-        CODEX_MODEL="${CODEX_MODEL:-gpt-6.2-astra}"
+        CODEX_MODEL="${CODEX_MODEL:-gpt-6.3-astra}"
         CODEX_EFFORT="${CODEX_EFFORT:-xhigh}"
         CODEX_TIER="${CODEX_TIER:-default}"
         ;;
     *)
-        CODEX_MODEL="${CODEX_MODEL:-gpt-6.2-astra}"
+        CODEX_MODEL="${CODEX_MODEL:-gpt-6.3-astra}"
         CODEX_EFFORT="${CODEX_EFFORT:-xhigh}"
         CODEX_TIER="${CODEX_TIER:-default}"
         ;;
